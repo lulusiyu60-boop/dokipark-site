@@ -13,6 +13,7 @@ html,body{background:var(--bg2);color:var(--ivory);font-family:-apple-system,Bli
 .tags{font-size:0.85rem;color:var(--muted)}
 .bottom{text-align:center;padding:2rem 1rem;opacity:0.7}
 .gate{position:fixed;inset:0;background:rgba(13,6,20,0.95);display:flex;align-items:center;justify-content:center;z-index:100}
+.gate.closed{display:none !important;visibility:hidden !important;pointer-events:none !important}
 .gate-box{background:var(--bg1);padding:2rem;border-radius:16px;text-align:center;max-width:360px}
 .gate-box button{margin:0.5rem;padding:0.6rem 1.2rem;border-radius:8px;border:none;cursor:pointer;font-size:1rem}
 .yes{background:var(--acc);color:#170a21;font-weight:600}
