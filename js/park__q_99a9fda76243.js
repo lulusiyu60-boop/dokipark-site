@@ -1,4 +1,4 @@
-// Fixed age gate - force close version
+// Direct main page - no age gate
 (function(){
   function esc(s){
     return String(s||'').replace(/[&<>"']/g, function(c){
@@ -27,70 +27,8 @@
     if(el) el.innerHTML = html || '<p style="text-align:center;opacity:0.6">游戏列表加载中...</p>';
   }
 
-  function closeGate(gate){
-    if(!gate) return;
-    gate.classList.add('closed');
-    gate.style.display = 'none';
-    gate.hidden = true;
-    try { localStorage.setItem('dp-adult', '1'); } catch(e){}
-    // Also remove from DOM as last resort
-    setTimeout(function(){
-      if(gate.parentNode) gate.parentNode.removeChild(gate);
-    }, 50);
-  }
-
-  function initGate(){
-    var gate = document.getElementById('gate');
-    var chk = document.getElementById('gateChk');
-    var yes = document.getElementById('gateYes');
-    var no = document.getElementById('gateNo');
-    if(!gate || !yes) return;
-
-    try {
-      if(localStorage.getItem('dp-adult') === '1'){
-        closeGate(gate);
-        return;
-      }
-    } catch(e){}
-
-    gate.hidden = false;
-    gate.style.display = 'flex';
-    gate.classList.remove('closed');
-    yes.disabled = true;
-    yes.classList.add('off');
-
-    function updateBtn(){
-      var on = chk && chk.checked;
-      yes.disabled = !on;
-      if(on) yes.classList.remove('off');
-      else yes.classList.add('off');
-    }
-
-    if(chk){
-      chk.addEventListener('change', updateBtn);
-      chk.addEventListener('input', updateBtn);
-    }
-
-    yes.addEventListener('click', function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      if(chk && !chk.checked){
-        alert('请先勾选同意条款');
-        return;
-      }
-      closeGate(gate);
-    });
-
-    if(no){
-      no.addEventListener('click', function(){
-        location.href = 'https://www.google.com';
-      });
-    }
-  }
-
   function start(){
     render();
-    initGate();
   }
 
   if(document.readyState === 'loading'){
